@@ -1,0 +1,15 @@
+---
+- hosts: workers
+  become: yes
+  tasks:
+
+    - name: Copy join command
+      copy:
+        src: ./join-command.sh
+        dest: /tmp/join-command.sh
+        mode: '0777'
+
+    - name: Join cluster
+      command: sh /tmp/join-command.sh
+      args:
+        creates: /etc/kubernetes/kubelet.conf
